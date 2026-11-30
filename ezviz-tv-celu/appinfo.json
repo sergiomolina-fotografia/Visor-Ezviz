@@ -1,0 +1,13 @@
+{
+  "id": "com.sergio.ezviztv.celu",
+  "version": "0.1.0",
+  "vendor": "Sergio",
+  "type": "web",
+  "main": "index.html",
+  "title": "Visor EZVIZ (Celu)",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "resolution": "1920x1080",
+  "bgColor": "#0d1117",
+  "disableBackHistoryAPI": true
+}

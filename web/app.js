@@ -109,12 +109,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       appendLog("ok", ["Cámaras detectadas: " + cameras.map((c) => (c.name || c.serial) + " (" + c.model + ")").join(", ")]);
 
-      // Asociar cámaras a botones fijos [1] y [2]
+      // Asociar cámaras a botones
       if (cameras[0]) {
-        btnCam1.textContent = "[1] " + (cameras[0].name || "Cámara 1") + " (" + (cameras[0].model || "H3c") + ")";
+        btnCam1.textContent = (cameras[0].name || "Cámara 1") + " (" + (cameras[0].model || "H3c") + ")";
       }
       if (cameras[1]) {
-        btnCam2.textContent = "[2] " + (cameras[1].name || "Cámara 2") + " (" + (cameras[1].model || "C3TN") + ")";
+        btnCam2.textContent = (cameras[1].name || "Cámara 2") + " (" + (cameras[1].model || "C3TN") + ")";
       }
 
       // Seleccionar por defecto la primera cámara (Galería)
