@@ -8,6 +8,7 @@ Provee:
 
 from __future__ import annotations
 
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -231,6 +232,34 @@ def list_records(
         if res.get("isFinished") == "TRUE" or new_added == 0 or len(all_records) >= limit:
             break
         cur_start = records[-1]["end"].replace("T", " ")
+
+    # Correlación con eventos de detección inteligente (IA de personas)
+    smart_alarm_times: list[datetime] = []
+    try:
+        alarms_res = client.get_alarminfo(serial, limit=100)
+        for a in alarms_res.get("alarms", []):
+            if a.get("alarmType") == 10079 or "intelligent" in (a.get("sampleName") or "").lower():
+                t_str = a.get("alarmStartTimeStr")
+                if t_str:
+                    clean_str = t_str.replace("T", " ").replace("Z", "")[:19]
+                    smart_alarm_times.append(datetime.strptime(clean_str, "%Y-%m-%d %H:%M:%S"))
+    except Exception as e:
+        print(f"[WARN] No se pudieron obtener alarmas de IA para {serial}: {e}")
+
+    for rec in all_records:
+        rec["is_person"] = False
+        b_str = rec.get("begin", "")
+        e_str = rec.get("end", "")
+        if b_str and e_str and smart_alarm_times:
+            try:
+                rb = datetime.strptime(b_str.replace("T", " ").replace("Z", "")[:19], "%Y-%m-%d %H:%M:%S")
+                re = datetime.strptime(e_str.replace("T", " ").replace("Z", "")[:19], "%Y-%m-%d %H:%M:%S")
+                rec["is_person"] = any(
+                    (rb <= st <= re) or abs((st - rb).total_seconds()) < 60
+                    for st in smart_alarm_times
+                )
+            except Exception:
+                pass
 
     return {
         "serial": serial,

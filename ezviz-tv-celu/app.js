@@ -206,10 +206,8 @@
       var localEnd = formatRealLocalTime(rec.end);
       var isAlarm = rec.type === "ALARM";
 
-      var isGaleriaH3c = (currentCam === CONFIG.cam1Serial || currentCam === "BE3871590" || (currentCamName && currentCamName.toLowerCase().indexOf("galer") !== -1));
-      var isPerson = (isAlarm && isGaleriaH3c) ||
-        (rec.type && (rec.type === "HUMAN" || rec.type === "PERSON" || rec.type.indexOf("HUMAN") !== -1)) ||
-        (rec.name && rec.name.toLowerCase().indexOf("persona") !== -1);
+      // Detección de persona por IA verificada contra eventos de alarma inteligente
+      var isPerson = (rec.is_person === true || rec.ai_person === true || rec.type === "PERSON");
 
       var tagLabel = "REC";
       var tagClass = "thumb-tag tag-rec";
