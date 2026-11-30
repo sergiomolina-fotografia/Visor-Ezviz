@@ -200,20 +200,42 @@
 
     sortedRecords.forEach(function (rec, index) {
       var item = document.createElement("div");
-      item.className = "record-item";
       item.tabIndex = 0;
       
       var localStart = formatRealLocalTime(rec.begin);
       var localEnd = formatRealLocalTime(rec.end);
       var isAlarm = rec.type === "ALARM";
 
+      var isC3TN = (currentCam === CONFIG.cam2Serial || currentCam === "J92500664");
+      var isPerson = (isAlarm && isC3TN) ||
+        (rec.type && (rec.type === "HUMAN" || rec.type === "PERSON" || rec.type.indexOf("HUMAN") !== -1)) ||
+        (rec.name && rec.name.toLowerCase().indexOf("persona") !== -1);
+
+      var tagLabel = "REC";
+      var tagClass = "thumb-tag tag-rec";
+      var timeClass = "record-time-real";
+      var itemClass = "record-item";
+
+      if (isPerson) {
+        tagLabel = "PERSONA";
+        tagClass = "thumb-tag tag-ai-person";
+        timeClass = "record-time-real time-ai-person";
+        itemClass = "record-item item-ai-person";
+      } else if (isAlarm) {
+        tagLabel = "ALERTA";
+        tagClass = "thumb-tag";
+        timeClass = "record-time-real";
+      }
+
+      item.className = itemClass;
+
       item.innerHTML = 
         '<div class="record-thumb">' +
-          '<span class="thumb-tag">' + (isAlarm ? "ALERTA" : "REC") + '</span>' +
+          '<span class="' + tagClass + '">' + tagLabel + '</span>' +
           '<span class="play-icon">▶</span>' +
         '</div>' +
         '<div class="record-info">' +
-          '<div class="record-time-real">' + localStart + '</div>' +
+          '<div class="' + timeClass + '">' + localStart + '</div>' +
           '<div class="record-sub-real">' + localStart.slice(0, 5) + ' a ' + localEnd.slice(0, 5) + '</div>' +
         '</div>';
       

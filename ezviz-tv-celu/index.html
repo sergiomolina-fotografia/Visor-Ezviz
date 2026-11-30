@@ -118,6 +118,8 @@
       position: absolute; top: 2px; left: 2px; font-size: 8px; font-weight: bold;
       background: #dc2626; color: #fff; padding: 1px 4px; border-radius: 2px;
     }
+    .record-thumb .thumb-tag.tag-rec { background: #2563eb; color: #fff; }
+    .record-thumb .thumb-tag.tag-ai-person { background: #16a34a; color: #fff; }
 
     .record-info {
       flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow: hidden;
@@ -125,9 +127,14 @@
     .record-time-real {
       font-size: 18px; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .record-time-real.time-ai-person { color: #4ade80; }
     .record-sub-real {
       font-size: 12px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .record-item.item-ai-person { border-color: #1e3a2b; }
+    .record-item.item-ai-person.focused { border-color: #22c55e; box-shadow: 0 0 16px rgba(34, 197, 94, 0.5); }
+    .record-item.item-ai-person.focused .record-time-real.time-ai-person { color: #86efac; }
+    .record-item.item-ai-person .record-sub-real { color: #86efac; opacity: 0.85; }
     .record-item.focused .record-sub-real { color: #e0f2fe; }
     .record-item.focused .badge-utc-hint { color: #bae6fd; }
   </style>

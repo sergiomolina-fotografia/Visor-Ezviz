@@ -319,20 +319,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
     sortedRecords.forEach((rec, index) => {
       const item = document.createElement("div");
-      item.className = "record-item";
       item.tabIndex = 0;
 
       const localStart = formatRealLocalTime(rec.begin);
       const localEnd = formatRealLocalTime(rec.end);
       const isAlarm = rec.type === "ALARM";
 
+      const isC3TN = !!(currentCam && (
+        (currentCam.model && currentCam.model.toUpperCase().includes("C3TN")) ||
+        currentCam.serial === "J92500664"
+      ));
+
+      // Detección de persona por IA en C3TN o si el registro contiene metadatos de persona
+      const isPerson = (isAlarm && isC3TN) ||
+        (rec.type && (rec.type === "HUMAN" || rec.type === "PERSON" || rec.type.includes("HUMAN"))) ||
+        (rec.name && rec.name.toLowerCase().includes("persona"));
+
+      let tagLabel = "REC";
+      let tagClass = "thumb-tag tag-rec";
+      let timeClass = "record-time-real";
+      let itemClass = "record-item";
+
+      if (isPerson) {
+        tagLabel = "PERSONA";
+        tagClass = "thumb-tag tag-ai-person";
+        timeClass = "record-time-real time-ai-person";
+        itemClass = "record-item item-ai-person";
+      } else if (isAlarm) {
+        tagLabel = "ALERTA";
+        tagClass = "thumb-tag";
+        timeClass = "record-time-real";
+      }
+
+      item.className = itemClass;
+
       item.innerHTML = `
         <div class="record-thumb">
-          <span class="thumb-tag">${isAlarm ? "ALERTA" : "REC"}</span>
+          <span class="${tagClass}">${tagLabel}</span>
           <span class="play-icon">▶</span>
         </div>
         <div class="record-info">
-          <div class="record-time-real">${localStart}</div>
+          <div class="${timeClass}">${localStart}</div>
           <div class="record-sub-real">${localStart.slice(0, 5)} a ${localEnd.slice(0, 5)}</div>
         </div>
       `;
