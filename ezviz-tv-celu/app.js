@@ -206,8 +206,8 @@
       var localEnd = formatRealLocalTime(rec.end);
       var isAlarm = rec.type === "ALARM";
 
-      var isC3TN = (currentCam === CONFIG.cam2Serial || currentCam === "J92500664");
-      var isPerson = (isAlarm && isC3TN) ||
+      var isGaleriaH3c = (currentCam === CONFIG.cam1Serial || currentCam === "BE3871590" || (currentCamName && currentCamName.toLowerCase().indexOf("galer") !== -1));
+      var isPerson = (isAlarm && isGaleriaH3c) ||
         (rec.type && (rec.type === "HUMAN" || rec.type === "PERSON" || rec.type.indexOf("HUMAN") !== -1)) ||
         (rec.name && rec.name.toLowerCase().indexOf("persona") !== -1);
 

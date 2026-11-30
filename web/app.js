@@ -325,13 +325,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const localEnd = formatRealLocalTime(rec.end);
       const isAlarm = rec.type === "ALARM";
 
-      const isC3TN = !!(currentCam && (
-        (currentCam.model && currentCam.model.toUpperCase().includes("C3TN")) ||
-        currentCam.serial === "J92500664"
+      const isGaleriaH3c = !!(currentCam && (
+        (currentCam.model && currentCam.model.toUpperCase().includes("H3C")) ||
+        currentCam.serial === "BE3871590" ||
+        (currentCam.name && currentCam.name.toLowerCase().includes("galer"))
       ));
 
-      // Detección de persona por IA en C3TN o si el registro contiene metadatos de persona
-      const isPerson = (isAlarm && isC3TN) ||
+      // Detección de persona por IA en Galería (H3c) o si el registro contiene metadatos de persona
+      const isPerson = (isAlarm && isGaleriaH3c) ||
         (rec.type && (rec.type === "HUMAN" || rec.type === "PERSON" || rec.type.includes("HUMAN"))) ||
         (rec.name && rec.name.toLowerCase().includes("persona"));
 
