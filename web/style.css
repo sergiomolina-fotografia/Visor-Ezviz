@@ -653,11 +653,30 @@ button.tv-btn.btn-danger:hover {
 
 @media (max-width: 600px) {
   #records-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .record-item {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .record-thumb {
+    flex: 0 0 50px;
+    height: 38px;
+  }
+
+  .record-time-real {
+    font-size: 13px;
+  }
+
+  .record-sub-real {
+    font-size: 10px;
   }
 
   button.tv-btn {
-    font-size: 14px;
-    padding: 8px 12px;
+    font-size: 13px;
+    padding: 6px 10px;
   }
 }
