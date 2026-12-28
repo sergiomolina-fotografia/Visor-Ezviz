@@ -2,7 +2,7 @@
   "use strict";
 
   var CONFIG = {
-    serverUrl: "http://192.168.0.106:8088",
+    serverUrl: "http://192.168.18.111:8088",
     cam1Serial: "BE3871590",
     cam2Serial: "J92500664"
   };
